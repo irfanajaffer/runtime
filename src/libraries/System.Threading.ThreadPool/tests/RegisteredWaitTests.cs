@@ -239,6 +239,24 @@ namespace System.Threading.ThreadPools.Tests
         }
 
         [ConditionalFact(typeof(PlatformDetection), nameof(PlatformDetection.IsMultithreadingSupported))]
+        public static void RegisterWaitForSingleObjectMutexThrowsArgumentException()
+        {
+            if (PlatformDetection.IsWindows &&
+                AppContext.TryGetSwitch("System.Threading.ThreadPool.UseWindowsThreadPool", out bool useWindowsThreadPool) &&
+                !useWindowsThreadPool)
+            {
+                return;
+            }
+
+            WaitOrTimerCallback callback = (_, _) => { };
+
+            Assert.Throws<ArgumentException>("waitObject", () =>
+                ThreadPool.RegisterWaitForSingleObject(new Mutex(), callback, null, Timeout.Infinite, true));
+            Assert.Throws<ArgumentException>("waitObject", () =>
+                ThreadPool.UnsafeRegisterWaitForSingleObject(new Mutex(), callback, null, Timeout.Infinite, true));
+        }
+
+        [ConditionalFact(typeof(PlatformDetection), nameof(PlatformDetection.IsMultithreadingSupported))]
         public static void SignalingRegisteredWaitHandleCallsCallback()
         {
             var waitEvent = new AutoResetEvent(false);

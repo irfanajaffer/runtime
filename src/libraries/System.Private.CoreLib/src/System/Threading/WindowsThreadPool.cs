@@ -218,6 +218,11 @@ namespace System.Threading
             ArgumentNullException.ThrowIfNull(waitObject);
             ArgumentNullException.ThrowIfNull(callBack);
 
+            if (waitObject is Mutex)
+            {
+                throw new ArgumentException(SR.Threading_RegisterWaitForSingleObject_Mutex, nameof(waitObject));
+            }
+
             var callbackHelper = new _ThreadPoolWaitOrTimerCallback(callBack, state, flowExecutionContext);
             var registeredWaitHandle = new RegisteredWaitHandle(waitObject.SafeWaitHandle, callbackHelper, millisecondsTimeOutInterval, !executeOnlyOnce);
 

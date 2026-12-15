@@ -517,6 +517,11 @@ namespace System.Threading
             ArgumentNullException.ThrowIfNull(waitObject);
             ArgumentNullException.ThrowIfNull(callBack);
 
+            if (waitObject is Mutex)
+            {
+                throw new ArgumentException(SR.Threading_RegisterWaitForSingleObject_Mutex, nameof(waitObject));
+            }
+
             RegisteredWaitHandle registeredWaitHandle = new RegisteredWaitHandle(
                 waitObject,
                 new _ThreadPoolWaitOrTimerCallback(callBack, state, flowExecutionContext),

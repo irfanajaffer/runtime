@@ -3695,6 +3695,9 @@
   <data name="Threading_WaitHandleTooManyPosts" xml:space="preserve">
     <value>The WaitHandle cannot be signaled because it would exceed its maximum count.</value>
   </data>
+  <data name="Threading_RegisterWaitForSingleObject_Mutex" xml:space="preserve">
+    <value>ThreadPool.RegisterWaitForSingleObject cannot be used with a Mutex.</value>
+  </data>
   <data name="Threading_SemaphoreFullException" xml:space="preserve">
     <value>Adding the specified count to the semaphore would cause it to exceed its maximum count.</value>
   </data>
